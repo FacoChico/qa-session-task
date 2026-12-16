@@ -28,7 +28,7 @@ Chrome запускается без окна. При первом запуск�
 
 ## Мобильные тесты
 
-Проверено на том же JDK и Maven, с Node.js 20.13.1 и npm 10.5.2, Appium 2.19.0, UiAutomator2 4.2.9, Android SDK Command-line Tools 7.0, Platform-Tools 34.0.1, Build-Tools 33.0.2, Android Emulator 32.1.12 и образом Android 11 (API 30, Google APIs, ARM64, ревизия 11). Устройство — отдельный AVD Pixel 5 с английским языком системы. Тесты сбрасывают данные Wikipedia перед каждой сессией, поэтому следует использовать выделенный эмулятор.
+Проверено на том же JDK и Maven, с Node.js 20.13.1 и npm 10.5.2, Appium 2.19.0, UiAutomator2 4.2.9, Android SDK Command-line Tools 7.0, Platform-Tools 34.0.1, Build-Tools 33.0.2, Android Emulator 32.1.12 и 37.3.10, образом Android 11 (API 30, Google APIs, ARM64, ревизия 11). Устройство — отдельный AVD Pixel 5 с английским языком системы. Тесты сбрасывают данные Wikipedia перед каждой сессией, поэтому следует использовать выделенный эмулятор.
 
 1. Установите [Node.js с npm](https://nodejs.org/en/download) и Android SDK Command-line Tools через SDK Manager в Android Studio. Добавьте инструменты в `PATH`. Пример для macOS с типовым расположением SDK и Command-line Tools 7.0.
 
@@ -36,11 +36,10 @@ Chrome запускается без окна. При первом запуск�
    export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
    export ANDROID_HOME="$HOME/Library/Android/sdk"
    export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/7.0/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-   sdkmanager --licenses
    sdkmanager --install platform-tools emulator 'build-tools;33.0.2' 'system-images;android-30;google_apis;arm64-v8a'
    ```
 
-   Для другой установленной версии Command-line Tools укажите её каталог вместо `7.0`.
+   Для другой установленной версии Command-line Tools укажите её каталог вместо `7.0`. Если часть пакетов SDK уже установлена, укажите в команде только недостающие. При установке подтвердите лицензии нужных пакетов по запросу `sdkmanager`.
 
 2. Создайте и запустите AVD. Команды приведены для Apple Silicon.
 
