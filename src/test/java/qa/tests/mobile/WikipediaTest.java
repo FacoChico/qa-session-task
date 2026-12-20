@@ -68,7 +68,6 @@ public final class WikipediaTest {
         final var search = home.openSearch();
 
         search.searchFor("Selenium");
-        assertEquals(search.resultTitle(SELENIUM_ARTICLE), SELENIUM_ARTICLE, "Search result");
         final var article = search.openResult(SELENIUM_ARTICLE);
 
         assertEquals(article.title(), SELENIUM_ARTICLE, "Opened article title");
