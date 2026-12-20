@@ -27,16 +27,8 @@ public final class SearchPage extends MobilePage {
         visible(SEARCH_INPUT).sendKeys(query);
     }
 
-    public String resultTitle(String title) {
-        return visible(result(title)).getText();
-    }
-
     public ArticlePage openResult(String title) {
-        click(result(title));
+        click(By.xpath(RESULT_IN_LIST.formatted(title)));
         return new ArticlePage(driver);
-    }
-
-    private static By result(String title) {
-        return By.xpath(RESULT_IN_LIST.formatted(title));
     }
 }

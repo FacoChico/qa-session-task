@@ -45,6 +45,10 @@ public final class CatalogPage extends BasePage {
         return visible(FIRST_COVER).getDomAttribute("alt");
     }
 
+    public boolean firstCoverIsLoaded() {
+        return Integer.parseInt(visible(FIRST_COVER).getDomProperty("naturalWidth")) > 0;
+    }
+
     public String firstPrice() {
         return visible(FIRST_PRICE).getText();
     }

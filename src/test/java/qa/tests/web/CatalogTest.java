@@ -42,6 +42,7 @@ public final class CatalogTest {
         assertEquals(titles.size(), 20, "Number of visible books");
         assertEquals(titles.get(0), FEATURED_BOOK, "First book");
         assertEquals(catalog.firstCoverTitle(), FEATURED_BOOK, "First book cover");
+        assertTrue(catalog.firstCoverIsLoaded(), "First book cover should load");
         assertEquals(catalog.firstPrice(), "£51.77", "First book price");
     }
 
